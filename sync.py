@@ -1018,39 +1018,26 @@ def fmt_num(val: float) -> str:
     return f"{val:.6f}".rstrip("0").rstrip(".")
 
 
-def generate_billing_expr(raw_price: Dict[str, Any]) -> Optional[str]:
+def generate_billing_expr(raw_price: Dict[str, Any]) -> str:
     """
     根据 New API (QuantumNous/new-api) 官方规范 (pkg/billingexpr/expr.md)
-    为具备长上下文阶梯特性的模型生成自包含的 expr-lang 规范表达式
+    为全部按量模型统一生成自包含的 expr-lang 规范表达式（兼容新版 rc48+ expressionPriority 同步规则）
     规范标准：
       - 判断条件使用 len（上下文输入总长度），而非会被自动扣减的 p
       - 必须由 tier("标签名", 公式) 函数包裹，用于审计与日志记录档位
       - 变量规范：p(输入), c(补全), cr(缓存读), cc(缓存创建/写)
       - 单价为官方 $/1M tokens 真实价格，不需要且严禁外层除以 1000000
     示例：
-      len <= 272000 ? tier("0_272k", p * 4 + c * 20 + cr * 0.4 + cc * 5) : tier("272k_plus", p * 8 + c * 30 + cr * 0.8 + cc * 10)
+      - 单档模型：tier("standard", p * 4 + c * 20 + cr * 0.2)
+      - 多档阶梯：len <= 272000 ? tier("0_272k", p * 4 + c * 20 + cr * 0.4 + cc * 5) : tier("272k_plus", p * 8 + c * 30 + cr * 0.8 + cc * 10)
     """
-    tier = raw_price.get("tier")
-    if not tier:
-        return None
-
     currency = raw_price.get("cur", "USD")
     rate = CNY_TO_USD if currency == "CNY" else 1.0
-
-    threshold = tier["threshold"]
-    t_k = int(threshold / 1000)
-    tier1_name = f"0_{t_k}k"
-    tier2_name = f"{t_k}k_plus"
 
     p1 = raw_price["in"] * rate
     c1 = raw_price["out"] * rate
     cr1 = raw_price.get("cache", 0.0) * rate
     cc1 = raw_price.get("cache_write", 0.0) * rate
-
-    p2 = tier["in"] * rate
-    c2 = tier["out"] * rate
-    cr2 = tier.get("cache", 0.0) * rate
-    cc2 = tier.get("cache_write", 0.0) * rate
 
     def build_tier_expr(p_val: float, c_val: float, cr_val: float, cc_val: float) -> str:
         parts = [f"p * {fmt_num(p_val)}", f"c * {fmt_num(c_val)}"]
@@ -1061,10 +1048,23 @@ def generate_billing_expr(raw_price: Dict[str, Any]) -> Optional[str]:
         return " + ".join(parts)
 
     cost1 = build_tier_expr(p1, c1, cr1, cc1)
+
+    tier = raw_price.get("tier")
+    if not tier:
+        return f'tier("standard", {cost1})'
+
+    threshold = tier["threshold"]
+    t_k = int(threshold / 1000)
+    tier1_name = f"0_{t_k}k"
+    tier2_name = f"{t_k}k_plus"
+
+    p2 = tier["in"] * rate
+    c2 = tier["out"] * rate
+    cr2 = tier.get("cache", 0.0) * rate
+    cc2 = tier.get("cache_write", 0.0) * rate
     cost2 = build_tier_expr(p2, c2, cr2, cc2)
 
-    expr = f'len <= {threshold} ? tier("{tier1_name}", {cost1}) : tier("{tier2_name}", {cost2})'
-    return expr
+    return f'len <= {threshold} ? tier("{tier1_name}", {cost1}) : tier("{tier2_name}", {cost2})'
 
 
 def main():
@@ -1186,8 +1186,10 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(output_payload, f, ensure_ascii=False, indent=2)
 
+    multi_tier_exprs = {m: expr for m, expr in sorted_billing_expr.items() if "?" in expr}
+
     print(f"\n✅ 成功输出目标文件: {OUTPUT_FILE}")
-    print(f"📊 统计总览: 当前保留按量模型 {len(sorted_model_ratio)} 个，阶梯表达式模型 {len(sorted_billing_expr)} 个，按次模型 {len(sorted_model_price)} 个")
+    print(f"📊 统计总览: 当前保留按量模型 {len(sorted_model_ratio)} 个，表达式模型 {len(sorted_billing_expr)} 个（其中多档阶梯 {len(multi_tier_exprs)} 个），按次模型 {len(sorted_model_price)} 个")
 
     # 8. 打印核对简报
     print("\n" + "="*55)
@@ -1197,13 +1199,13 @@ def main():
         comp = sorted_completion_ratio.get(m, 1.0)
         cache_r = sorted_cache_ratio.get(m, 0.0)
         cache_w = sorted_create_cache_ratio.get(m, 0.0)
-        mode = f"[{sorted_billing_mode.get(m)}]" if m in sorted_billing_mode else ""
+        mode = "[tiered_expr:multi]" if m in multi_tier_exprs else (f"[{sorted_billing_mode.get(m)}]" if m in sorted_billing_mode else "")
         cw_str = f"写: {cache_w:<6}" if cache_w > 0 else " "*11
         print(f"  * {m:<28} 输入: {r:<7} 补全: {comp:<6} 读: {cache_r:<6} {cw_str} {mode}")
 
-    if sorted_billing_expr:
-        print(f"\n⚡ [New API 阶梯计费表达式 ({len(sorted_billing_expr)} 个)]:")
-        for m, expr in sorted_billing_expr.items():
+    if multi_tier_exprs:
+        print(f"\n⚡ [New API 多档阶梯计费表达式 ({len(multi_tier_exprs)} 个)]:")
+        for m, expr in multi_tier_exprs.items():
             print(f"  ⚡ {m}:\n     -> {expr}")
 
     if sorted_model_price:
