@@ -28,18 +28,24 @@ CNY_TO_USD = 1.0 / DEFAULT_USD_TO_CNY
 # 官方核心厂商模型基准 (Google-Gemini 最新模型列表)
 # ==============================================================================
 OFFICIAL_MODELS = {
-    # Gemini 4 系列 (Carbon/Argon 促销价截至 2026-11-30；2026-12-01 起涨至 in 4.00 / out 20.00 / cache 0.20)
+    # Gemini 4 系列 (Carbon/Argon 已于 2026-12-01 起恢复原价)
     "gemini-4-carbon": {
         "provider": "Google-Gemini",
-        "in": 2.00,
-        "out": 10.00,
-        "cache": 0.10,
+        "in": 4.00,
+        "out": 20.00,
+        "cache": 0.20,
     },
     "gemini-4-argon": {
         "provider": "Google-Gemini",
-        "in": 2.00,
-        "out": 10.00,
-        "cache": 0.10,
+        "in": 4.00,
+        "out": 20.00,
+        "cache": 0.20,
+    },
+    "gemini-4-neon": {
+        "provider": "Google-Gemini",
+        "in": 3.00,
+        "out": 15.00,
+        "cache": 0.15,
     },
     "gemini-4-hydrogen": {
         "provider": "Google-Gemini",
@@ -129,6 +135,12 @@ OFFICIAL_MODELS = {
         "in": 0.10,
         "out": 0.40,
         "cache": 0.01,
+    },
+    "genie-4": {
+        "provider": "Google-Gemini",
+        "in": 1.50,
+        "out": 9.00,
+        "cache": 0.00,
     },
     "gemini-omni-1.2-flash": {
         "provider": "Google-Gemini",
