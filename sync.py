@@ -337,16 +337,16 @@ OFFICIAL_MODELS = {
     # GPT-5 系列
     "gpt-5.6-sol": {
         "provider": "OpenAI",
-        "in": 4.0,
-        "out": 20.0,
-        "cache": 0.4,
-        "cache_write": 5.0,
+        "in": 5.0,
+        "out": 30.0,
+        "cache": 0.5,
+        "cache_write": 6.25,
         "tier": {
             "threshold": 272000,
-            "in": 8.0,
-            "out": 30.0,
-            "cache": 0.8,
-            "cache_write": 10.0,
+            "in": 10.0,
+            "out": 45.0,
+            "cache": 1.0,
+            "cache_write": 12.5,
         },
     },
     "gpt-5.6-terra": {
