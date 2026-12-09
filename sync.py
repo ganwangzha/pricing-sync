@@ -53,6 +53,29 @@ OFFICIAL_MODELS = {
         "out": 7.50,
         "cache": 0.075,
     },
+    "gemini-4-live": {
+        "provider": "Google-Gemini",
+        "in": 0.75,
+        "out": 4.50,
+        "cache": 0.00,
+        "audio_in": 3.00,
+        "audio_out": 12.00,
+    },
+    "gemini-4-live-translate": {
+        "provider": "Google-Gemini",
+        "in": 3.50,
+        "out": 21.00,
+        "cache": 0.00,
+        "audio_in": 3.50,
+        "audio_out": 21.00,
+    },
+    "gemini-nano-banana-3": {
+        "provider": "Google-Gemini",
+        "in": 1.50,
+        "out": 7.50,
+        "cache": 0.00,
+        "image_out": 30.00,
+    },
     # Gemini 3.8 / 3.7 / 3.6 Flash (享受 2026-12-31 前促销半价)
     "gemini-3.8-flash": {
         "provider": "Google-Gemini",
@@ -1025,7 +1048,7 @@ def generate_billing_expr(raw_price: Dict[str, Any]) -> str:
     规范标准：
       - 判断条件使用 len（上下文输入总长度），而非会被自动扣减的 p
       - 必须由 tier("标签名", 公式) 函数包裹，用于审计与日志记录档位
-      - 变量规范：p(输入), c(补全), cr(缓存读), cc(缓存创建/写)
+      - 变量规范：p(输入), c(补全), cr(缓存读), cc(缓存创建/写), ai(音频输入), ao(音频输出), img_o(图片输出)
       - 单价为官方 $/1M tokens 真实价格，不需要且严禁外层除以 1000000
     示例：
       - 单档模型：tier("standard", p * 4 + c * 20 + cr * 0.2)
@@ -1034,20 +1057,29 @@ def generate_billing_expr(raw_price: Dict[str, Any]) -> str:
     currency = raw_price.get("cur", "USD")
     rate = CNY_TO_USD if currency == "CNY" else 1.0
 
-    p1 = raw_price["in"] * rate
-    c1 = raw_price["out"] * rate
-    cr1 = raw_price.get("cache", 0.0) * rate
-    cc1 = raw_price.get("cache_write", 0.0) * rate
+    def build_tier_expr(price_cfg: Dict[str, Any]) -> str:
+        p_val = price_cfg["in"] * rate
+        c_val = price_cfg["out"] * rate
+        cr_val = price_cfg.get("cache", 0.0) * rate
+        cc_val = price_cfg.get("cache_write", 0.0) * rate
+        ai_val = price_cfg.get("audio_in", 0.0) * rate
+        ao_val = price_cfg.get("audio_out", 0.0) * rate
+        img_o_val = price_cfg.get("image_out", 0.0) * rate
 
-    def build_tier_expr(p_val: float, c_val: float, cr_val: float, cc_val: float) -> str:
         parts = [f"p * {fmt_num(p_val)}", f"c * {fmt_num(c_val)}"]
         if cr_val > 0:
             parts.append(f"cr * {fmt_num(cr_val)}")
         if cc_val > 0:
             parts.append(f"cc * {fmt_num(cc_val)}")
+        if ai_val > 0:
+            parts.append(f"ai * {fmt_num(ai_val)}")
+        if ao_val > 0:
+            parts.append(f"ao * {fmt_num(ao_val)}")
+        if img_o_val > 0:
+            parts.append(f"img_o * {fmt_num(img_o_val)}")
         return " + ".join(parts)
 
-    cost1 = build_tier_expr(p1, c1, cr1, cc1)
+    cost1 = build_tier_expr(raw_price)
 
     tier = raw_price.get("tier")
     if not tier:
@@ -1058,11 +1090,7 @@ def generate_billing_expr(raw_price: Dict[str, Any]) -> str:
     tier1_name = f"0_{t_k}k"
     tier2_name = f"{t_k}k_plus"
 
-    p2 = tier["in"] * rate
-    c2 = tier["out"] * rate
-    cr2 = tier.get("cache", 0.0) * rate
-    cc2 = tier.get("cache_write", 0.0) * rate
-    cost2 = build_tier_expr(p2, c2, cr2, cc2)
+    cost2 = build_tier_expr(tier)
 
     return f'len <= {threshold} ? tier("{tier1_name}", {cost1}) : tier("{tier2_name}", {cost2})'
 
