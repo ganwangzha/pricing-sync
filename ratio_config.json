@@ -1,6 +1,6 @@
 {
   "success": true,
-  "message": "Updated at 2026-12-09 10:00:26",
+  "message": "Updated at 2026-12-16 15:57:05",
   "data": {
     "model_ratio": {
       "chat-latest": 2.5,
@@ -109,6 +109,7 @@
       "gpt-6.2-astra": 4.0,
       "gpt-6.2-astra-law": 4.0,
       "gpt-6.2-sol": 1.0,
+      "gpt-6.3-astra": 4.0,
       "gpt-image-2-6": 4.0,
       "gpt-image-2.6": 4.0,
       "gpt-image-2.6-flare": 4.0,
@@ -231,6 +232,7 @@
       "gpt-6.2-astra": 5.0,
       "gpt-6.2-astra-law": 5.0,
       "gpt-6.2-sol": 5.0,
+      "gpt-6.3-astra": 5.0,
       "gpt-image-2-6": 3.75,
       "gpt-image-2.6": 3.75,
       "gpt-image-2.6-flare": 3.75,
@@ -338,6 +340,7 @@
       "gpt-6.2-astra": 0.05,
       "gpt-6.2-astra-law": 0.05,
       "gpt-6.2-sol": 0.05,
+      "gpt-6.3-astra": 0.05,
       "gpt-image-2-6": 0.25,
       "gpt-image-2.6": 0.25,
       "gpt-image-2.6-flare": 0.25,
@@ -407,7 +410,8 @@
       "gpt-6.1-terra": 1.25,
       "gpt-6.2-astra": 1.25,
       "gpt-6.2-astra-law": 1.25,
-      "gpt-6.2-sol": 1.25
+      "gpt-6.2-sol": 1.25,
+      "gpt-6.3-astra": 1.25
     },
     "model_price": {},
     "billing_mode": {
@@ -517,6 +521,7 @@
       "gpt-6.2-astra": "tiered_expr",
       "gpt-6.2-astra-law": "tiered_expr",
       "gpt-6.2-sol": "tiered_expr",
+      "gpt-6.3-astra": "tiered_expr",
       "gpt-image-2-6": "tiered_expr",
       "gpt-image-2.6": "tiered_expr",
       "gpt-image-2.6-flare": "tiered_expr",
@@ -633,7 +638,7 @@
       "gpt-5.6-terra": "len <= 272000 ? tier(\"0_272k\", p * 2 + c * 12 + cr * 0.2 + cc * 2.5) : tier(\"272k_plus\", p * 4 + c * 18 + cr * 0.4 + cc * 5)",
       "gpt-6-astra": "len <= 272000 ? tier(\"0_272k\", p * 10 + c * 50 + cr * 1 + cc * 12.5) : tier(\"272k_plus\", p * 20 + c * 75 + cr * 2 + cc * 25)",
       "gpt-6-astra-law": "len <= 272000 ? tier(\"0_272k\", p * 10 + c * 50 + cr * 1) : tier(\"272k_plus\", p * 20 + c * 75 + cr * 2)",
-      "gpt-6-cyber": "len <= 272000 ? tier(\"0_272k\", p * 20 + c * 100 + cr * 2 + cc * 25) : tier(\"272k_plus\", p * 40 + c * 150 + cr * 4)",
+      "gpt-6-cyber": "len <= 272000 ? tier(\"0_272k\", p * 20 + c * 100 + cr * 2 + cc * 25) : tier(\"272k_plus\", p * 40 + c * 150 + cr * 4 + cc * 50)",
       "gpt-6-luna": "len <= 272000 ? tier(\"0_272k\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125) : tier(\"272k_plus\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25)",
       "gpt-6-rosalind": "len <= 272000 ? tier(\"0_272k\", p * 10 + c * 50 + cr * 1 + cc * 12.5) : tier(\"272k_plus\", p * 20 + c * 75 + cr * 2 + cc * 25)",
       "gpt-6-sol": "len <= 272000 ? tier(\"0_272k\", p * 2 + c * 10 + cr * 0.2 + cc * 2.5) : tier(\"272k_plus\", p * 4 + c * 15 + cr * 0.4 + cc * 5)",
@@ -642,6 +647,7 @@
       "gpt-6.2-astra": "len <= 272000 ? tier(\"0_272k\", p * 8 + c * 40 + cr * 0.4 + cc * 10) : tier(\"272k_plus\", p * 16 + c * 60 + cr * 0.8 + cc * 20)",
       "gpt-6.2-astra-law": "len <= 272000 ? tier(\"0_272k\", p * 8 + c * 40 + cr * 0.4 + cc * 10) : tier(\"272k_plus\", p * 16 + c * 60 + cr * 0.8 + cc * 20)",
       "gpt-6.2-sol": "len <= 272000 ? tier(\"0_272k\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5) : tier(\"272k_plus\", p * 4 + c * 15 + cr * 0.2 + cc * 5)",
+      "gpt-6.3-astra": "len <= 272000 ? tier(\"0_272k\", p * 8 + c * 40 + cr * 0.4 + cc * 10) : tier(\"272k_plus\", p * 16 + c * 60 + cr * 0.8 + cc * 20)",
       "gpt-image-2-6": "tier(\"standard\", p * 8 + c * 30 + cr * 2)",
       "gpt-image-2.6": "tier(\"standard\", p * 8 + c * 30 + cr * 2)",
       "gpt-image-2.6-flare": "tier(\"standard\", p * 8 + c * 30 + cr * 2)",

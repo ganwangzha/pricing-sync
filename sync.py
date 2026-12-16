@@ -206,6 +206,20 @@ OFFICIAL_MODELS = {
     # OpenAI 官方核心模型
     # --------------------------------------------------------------------------
     # GPT-6 系列
+    "gpt-6.3-astra": {
+        "provider": "OpenAI",
+        "in": 8.0,
+        "out": 40.0,
+        "cache": 0.40,
+        "cache_write": 10.0,
+        "tier": {
+            "threshold": 272000,
+            "in": 16.0,
+            "out": 60.0,
+            "cache": 0.80,
+            "cache_write": 20.0,
+        },
+    },
     "gpt-6.2-astra": {
         "provider": "OpenAI",
         "in": 8.0,
@@ -271,6 +285,7 @@ OFFICIAL_MODELS = {
             "in": 40.0,
             "out": 150.0,
             "cache": 4.0,
+            "cache_write": 50.0,
         },
     },
     "gpt-6-rosalind": {
