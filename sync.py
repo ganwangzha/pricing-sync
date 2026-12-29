@@ -47,11 +47,25 @@ OFFICIAL_MODELS = {
         "out": 15.00,
         "cache": 0.15,
     },
+    "gemini-helium": {
+        "provider": "Google-Gemini",
+        "in": 1.50,
+        "out": 7.50,
+        "cache": 0.075,
+    },
     "gemini-4-hydrogen": {
         "provider": "Google-Gemini",
         "in": 1.50,
         "out": 7.50,
         "cache": 0.075,
+    },
+    "gemini-live-1": {
+        "provider": "Google-Gemini",
+        "in": 0.75,
+        "out": 4.50,
+        "cache": 0.0375,
+        "audio_in": 3.00,
+        "audio_out": 12.00,
     },
     "gemini-4-live": {
         "provider": "Google-Gemini",
@@ -68,6 +82,20 @@ OFFICIAL_MODELS = {
         "cache": 0.00,
         "audio_in": 3.50,
         "audio_out": 21.00,
+    },
+    "gemini-transcribe-1": {
+        "provider": "Google-Gemini",
+        "in": 1.25,
+        "out": 7.50,
+        "cache": 0.00,
+        "audio_in": 1.25,
+    },
+    "gemini-transcribe-live-1": {
+        "provider": "Google-Gemini",
+        "in": 2.50,
+        "out": 15.00,
+        "cache": 0.00,
+        "audio_in": 2.50,
     },
     "gemini-nano-banana-3": {
         "provider": "Google-Gemini",
@@ -184,6 +212,12 @@ OFFICIAL_MODELS = {
         "cache": 0.15,
     },
     # 决策与向量嵌入
+    "gemini-decision-2": {
+        "provider": "Google-Gemini",
+        "in": 0.10,
+        "out": 0.00,
+        "cache": 0.00,
+    },
     "gemini-decision": {
         "provider": "Google-Gemini",
         "in": 0.10,
@@ -704,6 +738,13 @@ OFFICIAL_MODELS = {
     # Anthropic 官方核心模型
     # --------------------------------------------------------------------------
     # Claude Fable 5 系列 (前沿推理代理)
+    "claude-fable-5-2": {
+        "provider": "Anthropic",
+        "in": 8.00,
+        "out": 40.00,
+        "cache": 0.20,
+        "cache_write": 10.00,
+    },
     "claude-fable-5-1": {
         "provider": "Anthropic",
         "in": 10.00,
@@ -719,6 +760,13 @@ OFFICIAL_MODELS = {
         "cache_write": 12.50,
     },
     # Claude Mythos 5 系列 (限量开放)
+    "claude-mythos-5-2": {
+        "provider": "Anthropic",
+        "in": 8.00,
+        "out": 40.00,
+        "cache": 0.20,
+        "cache_write": 10.00,
+    },
     "claude-mythos-5-1": {
         "provider": "Anthropic",
         "in": 10.00,
@@ -734,6 +782,13 @@ OFFICIAL_MODELS = {
         "cache_write": 12.50,
     },
     # Claude Opus 5 系列
+    "claude-opus-5-6": {
+        "provider": "Anthropic",
+        "in": 4.00,
+        "out": 20.00,
+        "cache": 0.20,
+        "cache_write": 5.00,
+    },
     "claude-opus-5-5": {
         "provider": "Anthropic",
         "in": 4.00,
@@ -813,6 +868,13 @@ OFFICIAL_MODELS = {
         "cache_write": 18.75,
     },
     # Claude Sonnet 5 系列
+    "claude-sonnet-5-6": {
+        "provider": "Anthropic",
+        "in": 2.00,
+        "out": 10.00,
+        "cache": 0.10,
+        "cache_write": 2.50,
+    },
     "claude-sonnet-5-5": {
         "provider": "Anthropic",
         "in": 2.00,
